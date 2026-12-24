@@ -1,0 +1,36 @@
+Alex Example
+Kuala Lumpur, Malaysia | alex@example.com | +60 12-345 6789 | github.com/alex-example
+
+SUMMARY
+Backend engineer who builds reliable payment and logistics services. Comfortable owning a feature from design to production support.
+
+EXPERIENCE
+Software Engineer, Sample Logistics Sdn Bhd
+Mar 2021 - Present
+• Built REST APIs in Java and Spring Boot that process 40,000 parcel updates a day
+• Reduced average response time by 45% by redesigning PostgreSQL indexes and adding Redis caching
+• Led the migration of a legacy monolith to 9 microservices running on Docker and Kubernetes
+• Introduced unit testing and CI/CD with Jenkins, raising code coverage from 35% to 82%
+• Mentored 3 junior developers through code reviews and pair programming
+
+Junior Web Developer, Demo Digital
+Jan 2019 - Feb 2021
+• Developed customer dashboards with React and TypeScript for 12 retail clients
+• Integrated two payment gateways into a Node.js backend
+• Resolved production bugs and wrote technical documentation for the support team
+
+PROJECTS
+Bus Tracker
+• Created a Flutter mobile app showing live bus arrivals, used by 1,500 students
+• Trained a Python model with scikit-learn to predict delays
+
+EDUCATION
+Bachelor of Computer Science (Software Engineering), Example University
+2015 - 2018
+
+SKILLS
+Languages and tools: Java, JavaScript, TypeScript, Python, SQL, Go, Git, Linux, AWS
+Practices: Agile, Scrum, system design, problem solving, communication
+
+CERTIFICATIONS
+AWS Certified Developer - Associate, 2023
