@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+.netlify/
+# Downloaded real resume corpora: check their licence before sharing
+training/data/*.local.csv

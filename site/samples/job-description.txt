@@ -1,0 +1,8 @@
+Backend Engineer
+We are looking for a backend engineer to build and run the services behind our delivery platform.
+
+Responsibilities
+Design and develop REST APIs and microservices. Optimise database queries. Write unit tests and review code. Work with product teams in agile sprints.
+
+Requirements
+Bachelor's degree in Computer Science or related field. 3 years of experience with Java and Spring Boot. Good knowledge of PostgreSQL, Docker, Kubernetes and AWS. Experience with Kafka and Terraform is a plus. Strong communication and problem solving.

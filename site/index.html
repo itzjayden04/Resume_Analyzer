@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Analyzer</title>
+  <meta name="description" content="Upload a resume and get a rating, a summary and highlighted skills. Files stay on your device.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Resume Analyzer</h1>
+    <p>Rate, summarize and highlight a candidate's resume. The file is read in your browser and never uploaded.</p>
+  </header>
+
+  <main>
+    <form id="form" class="inputs">
+      <div class="field">
+        <h2 id="file-title">Resume</h2>
+        <label id="drop" class="drop">
+          <input id="file" type="file" aria-labelledby="file-title file-name" aria-describedby="file-help">
+          <strong id="file-name">Choose a file or drop it here</strong>
+          <span id="file-help">PDF, Word (.docx, .doc), ODT, RTF, TXT, Markdown or HTML, up to 10 MB</span>
+        </label>
+      </div>
+      <div class="field">
+        <h2><label for="job">Job description <span class="optional">(optional)</span></label></h2>
+        <textarea id="job" rows="7" maxlength="20000" placeholder="Paste the job advert to also score how well the candidate fits it"></textarea>
+      </div>
+      <div class="actions">
+        <button id="analyze" type="submit" class="primary" disabled>Analyze resume</button>
+        <button id="sample" type="button" class="plain">Try a sample</button>
+        <p id="status" role="status"></p>
+        <p id="error" role="alert"></p>
+      </div>
+    </form>
+
+    <noscript><p>This site needs JavaScript, because the analysis runs in your browser.</p></noscript>
+
+    <article id="report" hidden tabindex="-1" aria-labelledby="report-title">
+      <div class="report-head">
+        <div>
+          <h2 id="report-title"></h2>
+          <p id="contact" class="muted"></p>
+        </div>
+        <button id="print" type="button" class="plain">Print or save as PDF</button>
+      </div>
+
+      <div class="columns">
+        <div class="findings">
+          <section aria-labelledby="h-rating">
+            <h3 id="h-rating">Rating</h3>
+            <p class="score"><span id="score"></span><span class="of">/ 100</span> <span id="band"></span></p>
+            <p id="score-note" class="muted"></p>
+            <dl id="parts" class="parts"></dl>
+          </section>
+
+          <section aria-labelledby="h-summary">
+            <h3 id="h-summary">Summary</h3>
+            <p id="profile"></p>
+            <ul id="key-points"></ul>
+          </section>
+
+          <section id="match" aria-labelledby="h-match">
+            <h3 id="h-match">Job match</h3>
+            <p id="match-text"></p>
+            <h4>In the resume</h4>
+            <ul id="matched" class="chips"></ul>
+            <h4>Not found in the resume</h4>
+            <ul id="missing" class="chips missing"></ul>
+          </section>
+
+          <section aria-labelledby="h-field">
+            <h3 id="h-field">Likely field</h3>
+            <dl id="fields" class="parts"></dl>
+            <p id="evidence" class="muted"></p>
+          </section>
+
+          <section aria-labelledby="h-advice">
+            <h3 id="h-advice">What would raise the score</h3>
+            <ul id="advice"></ul>
+          </section>
+        </div>
+
+        <div class="evidence">
+          <section aria-labelledby="h-skills">
+            <h3 id="h-skills">Skills</h3>
+            <dl id="skills" class="skills"></dl>
+          </section>
+          <section aria-labelledby="h-text">
+            <h3 id="h-text">Resume with skills highlighted</h3>
+            <div id="paper" class="paper"></div>
+          </section>
+        </div>
+      </div>
+      <p class="muted caution">Use this as a reading aid, not a hiring decision. The rating follows fixed rules and can miss skills outside its dictionary.</p>
+    </article>
+  </main>
+</body>
+</html>
