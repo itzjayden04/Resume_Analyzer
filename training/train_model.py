@@ -102,7 +102,7 @@ def main():
         tests["Held-out 20%"] = test
         corpus_name = Path(args.csv).name
     else:
-        train = load(DATA / "synthetic_train.csv")
+        train = pd.concat([load(DATA / "synthetic_train.csv"), load(DATA / "augmented_100.csv")], ignore_index=True)
         heldout = load(DATA / "synthetic_heldout.csv")
         tests["Synthetic, unseen wording"] = heldout
         tests["Handwritten"] = load(DATA / "handwritten_test.csv")
@@ -137,7 +137,7 @@ def main():
     if "Handwritten" in tests:
         hand = tests["Handwritten"]
         accuracy = accuracy_score(hand.label, final.predict(hand.text))
-        report += ["", f"The exported model is refitted on both synthetic files ({len(full)} resumes); "
+        report += ["", f"The exported model is refitted on all synthetic files ({len(full)} resumes); "
                    f"its handwritten accuracy is **{accuracy:.3f}**."]
     text = "\n".join(report) + "\n"
     (ROOT / "training" / "evaluation.md").write_text(text, encoding="utf-8")

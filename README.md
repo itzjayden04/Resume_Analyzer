@@ -23,6 +23,12 @@ Everything runs in the browser: the site has no server, needs no API key, and **
 
 ## 1. Run it locally
 
+### Quickest: double-click one file
+
+Open **`offline/ResumeAnalyzer.html`** in Chrome, Edge, Firefox or Safari. It contains the whole website and needs no installation, server or internet.
+
+### From the source code
+
 **You need:** Python 3.9 or later and a current version of Chrome, Edge, Firefox or Safari. There is nothing to install.
 
 ```bash
@@ -31,13 +37,14 @@ python serve.py
 
 Open <http://localhost:8000>. On macOS or Linux the command may be `python3`.
 
-Double-clicking `index.html` does not work, because browsers block JavaScript modules on `file://` pages.
+Double-clicking `site/index.html` does not work, because browsers block JavaScript modules on `file://` pages.
 
 | Task | Also needs |
 |---|---|
 | Run or host the site | nothing |
 | Retrain the model | Python 3.10+ and `pip install -r training/requirements.txt` |
 | Run the tests | Node.js 20.16+ (no `npm install`) |
+| Rebuild the offline file | Node.js and internet: `npx --yes --package=esbuild@0.28.2 -- node offline/build.mjs`. Do this after any change in `site`. |
 
 ## 2. Deploy to Netlify
 
@@ -121,25 +128,29 @@ The model predicts one of 12 job fields. The prediction appears in the report wi
 | File in `training/data` | Resumes | Purpose |
 |---|---|---|
 | `synthetic_train.csv` | 1,440 | Training |
+| `augmented_100.csv` | 100 | Training: full resumes varied by text augmentation |
 | `synthetic_heldout.csv` | 360 | Testing with bullets, titles and skills absent from training |
 | `handwritten_test.csv` | 24 | Testing on free-form text; never trained on |
 
 > **These resumes are not real.** `generate_corpus.py` writes the synthetic ones from the word lists in `domains.py`, and the 24 test resumes were also written for this project (with AI assistance). This avoids privacy and licence problems, but real-world accuracy is unknown until the model is tested on real resumes. Say so in the presentation.
 
+**The 100 augmented resumes.** `augment_resumes.py` composes a full resume for each entry (8 or 9 per field) and varies it with three *easy data augmentation* operations: synonym replacement, random swap of bullets and random deletion of bullets. The CSV holds the text before (`Original`) and after (`Resume`), so the effect can be shown. The same resumes are in `training/data/resumes_100` as Word files that can be uploaded to the site. They use only the training vocabulary, so the held-out test stays fair.
+
 ### Results
 
-Accuracy / macro F1, after training on the training file only:
+Accuracy / macro F1, after training on the two training files only:
 
 | Model | 5-fold CV accuracy | Unseen wording (360) | Handwritten (24) |
 |---|---|---|---|
-| Multinomial Naive Bayes | 1.000 | 0.836 / 0.827 | 0.708 / 0.700 |
-| Linear SVM | 1.000 | 0.867 / 0.861 | 0.750 / 0.733 |
-| **Logistic Regression (used)** | 1.000 | 0.853 / 0.848 | 0.750 / 0.733 |
+| Multinomial Naive Bayes | 1.000 | 0.839 / 0.831 | 0.708 / 0.700 |
+| Linear SVM | 1.000 | 0.872 / 0.867 | 0.750 / 0.733 |
+| **Logistic Regression (used)** | 1.000 | 0.861 / 0.857 | 0.750 / 0.733 |
 
-The exported model is refitted on both synthetic files and gets 22 of the 24 handwritten resumes right (0.917). With 24 examples, one resume changes accuracy by about 4 points, so treat that figure as rough.
+The exported model is refitted on all 1,900 synthetic resumes and gets 22 of the 24 handwritten resumes right (0.917). With 24 examples, one resume changes accuracy by about 4 points, so treat that figure as rough.
 
 - **The 100% cross-validation score is misleading.** Its folds share phrases, so it rewards memorising. The other two columns are the honest ones.
 - **We found and removed a data leak.** Degree names first appeared in both synthetic files, giving about 100% on "unseen" text. Removing them from the test file lowered it to 85%.
+- **Augmentation helped only slightly.** Adding the 100 resumes moved logistic regression from 85.3% to 86.1% on unseen wording and changed nothing on the handwritten set, so the gain may be chance.
 - **Why logistic regression** when SVM is level or slightly ahead: it gives probabilities, so the site can show its confidence and stay silent when unsure.
 
 Per-field results are in [`training/evaluation.md`](training/evaluation.md).
@@ -154,7 +165,7 @@ pip install -r training/requirements.txt
 python training/train_model.py
 ```
 
-To change the synthetic data, edit `training/domains.py` and run `python training/generate_corpus.py` first.
+To change the synthetic data, edit `training/domains.py` and run `python training/generate_corpus.py` and `python training/augment_resumes.py` first.
 
 ### Train on real resumes (recommended)
 
@@ -166,7 +177,7 @@ To change the synthetic data, edit `training/domains.py` and run `python trainin
 python training/train_model.py --csv training/data/kaggle.local.csv
 ```
 
-This removes duplicates, holds out 20% for testing, and replaces `site/data/model.json` and `training/evaluation.md`. The site picks up the new fields with no code change. Then update the results above, run the tests and redeploy.
+This removes duplicates, holds out 20% for testing, and replaces `site/data/model.json` and `training/evaluation.md`. A real corpus replaces the bundled files, including the 100 augmented resumes. The site picks up the new fields with no code change. Then update the results above, run the tests and redeploy.
 
 ## 7. Project files
 
@@ -183,8 +194,11 @@ site/                    the website: upload this folder to Netlify
 training/                model development (Python)
   domains.py             word lists for each field
   generate_corpus.py     writes the synthetic corpus
+  augment_resumes.py     writes the 100 augmented resumes
+  data/                  the datasets
   text_features.py       tokeniser, identical to the one in nlp.js
   train_model.py         compares, evaluates and exports models
+offline/                 one-file version of the site, and its build script
 tests/                   automated tests
 serve.py                 local web server
 netlify.toml             Netlify settings
@@ -234,7 +248,7 @@ The tests check that each file format gives the same facts, that the JavaScript 
 3. Upload a PDF or Word resume, using a fictional one or one you have permission to show.
 4. Upload an image to show the error message.
 
-Have `python serve.py` ready in case the internet fails.
+Keep `offline/ResumeAnalyzer.html` ready in case the internet fails.
 
 **Likely questions**
 - *Why not ChatGPT?* It would need a paid key and send personal data to a third party, and its scores are harder to explain or reproduce.
@@ -245,7 +259,7 @@ Have `python serve.py` ready in case the internet fails.
 
 | Problem | Fix |
 |---|---|
-| Blank or unresponsive page | Run `python serve.py`; don't open `index.html` directly |
+| Blank or unresponsive page | Run `python serve.py`; don't open `site/index.html` directly. Or open `offline/ResumeAnalyzer.html`. |
 | `python` not found | Use `python3`, or `py` on Windows |
 | Port 8000 is in use | `python serve.py 8080`, then open port 8080 |
 | "No text was found in this PDF" | The PDF is a scan; export it from Word instead |
@@ -256,4 +270,5 @@ Have `python serve.py` ready in case the internet fails.
 - [PDF.js](https://mozilla.github.io/pdf.js/) 5.4.149 and [SheetJS CFB](https://github.com/SheetJS/js-cfb) 1.2.2, both Apache 2.0; licences are in `site/vendor`
 - [scikit-learn](https://scikit-learn.org/) and pandas, for training
 - R. Mihalcea and P. Tarau, "TextRank: Bringing Order into Text", EMNLP 2004
+- J. Wei and K. Zou, "EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks", EMNLP-IJCNLP 2019
 - J. Carbonell and J. Goldstein, "The Use of MMR, Diversity-Based Reranking", SIGIR 1998
