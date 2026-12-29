@@ -1,0 +1,324 @@
+[
+  {
+    "question": "What is Resume Analyzer?",
+    "variants": [
+      "What is this project about?",
+      "Tell me about this website",
+      "What does this system do?",
+      "Explain the project",
+      "What is the purpose of this portal?",
+      "What is this?",
+      "Introduce the project"
+    ],
+    "answer": "Resume Analyzer is an NLP project. You upload one resume and it gives a rating out of 100, a short summary and highlighted skills. If you add a job description, it also shows how well the resume fits the job.",
+    "follow_up": "How do I use the analyzer?",
+    "page": "about/overview"
+  },
+  {
+    "question": "How do I use the analyzer?",
+    "variants": [
+      "How to start?",
+      "How do I upload my resume?",
+      "Where can I upload a resume?",
+      "How do I analyze my resume?",
+      "What are the steps?",
+      "Open the analyzer",
+      "Where do I begin?",
+      "Guide me",
+      "Which button do I click?"
+    ],
+    "answer": "1. Open the **Analyzer** page.\n2. Choose a resume file.\n3. Paste a job description if you have one.\n4. Click **Analyze resume**.",
+    "follow_up": "Which file types are supported?",
+    "page": "analyzer"
+  },
+  {
+    "question": "Which file types are supported?",
+    "variants": [
+      "Can I upload a PDF?",
+      "Does it accept Word documents?",
+      "What file format can I use?",
+      "Can it read docx, txt or rtf?",
+      "Can I upload a Word file?",
+      "Does it read a scanned PDF or image?",
+      "What documents can I give it?",
+      "Does it open a photo or JPG?"
+    ],
+    "answer": "PDF, DOCX, TXT and RTF. Scanned PDFs, photos and old .doc files cannot be read. Save them as DOCX or a text PDF first.",
+    "follow_up": "How do I use the analyzer?",
+    "page": "analyzer"
+  },
+  {
+    "question": "How is the rating calculated?",
+    "variants": [
+      "How do you calculate the marks?",
+      "Explain the marking scheme",
+      "Why is my rating low?",
+      "What does the rating mean?",
+      "How many marks for each part?",
+      "How did you get my rating?",
+      "Explain the rating system",
+      "How are the marks given?",
+      "How does the scoring work?",
+      "Why did I lose marks?"
+    ],
+    "answer": "The rating is a fixed marking scheme out of 100: contact details 10, structure 20, skills 25, experience and impact 30, and writing 15. It is not machine learning, so every mark has a reason.",
+    "follow_up": "How is the job match calculated?",
+    "page": "about/rating"
+  },
+  {
+    "question": "How is the job match calculated?",
+    "variants": [
+      "How do you compare a resume with a job description?",
+      "What is job match?",
+      "Does my resume fit the job?",
+      "What does the job description do?",
+      "How is similarity measured?",
+      "Compare my resume with a job advert",
+      "Am I suitable for this job?",
+      "Which skills are missing for the job?",
+      "What is cosine similarity?"
+    ],
+    "answer": "Job match = 65% share of the job's skills found in the resume + 35% text similarity (TF-IDF and cosine similarity). With a job description, the overall rating is 60% job match + 40% resume quality.",
+    "follow_up": "How does the system find skills?",
+    "page": "about/rating"
+  },
+  {
+    "question": "How can I improve my resume?",
+    "variants": [
+      "Give me tips for a better resume",
+      "How do I get a higher rating?",
+      "How to get more marks?",
+      "Any suggestions or advice for my resume?",
+      "Tips to write a stronger resume",
+      "What should I change or fix in my resume?",
+      "What should I add to my resume?",
+      "How to write a good resume?"
+    ],
+    "answer": "Use clear headings, name specific skills, start bullets with action verbs such as Built or Led, add numbers that show results, and aim for 300 to 1,100 words. The Analyzer page lists suggestions for your own resume.",
+    "follow_up": "How is the rating calculated?",
+    "page": "analyzer"
+  },
+  {
+    "question": "How does the system find skills?",
+    "variants": [
+      "How are skills extracted?",
+      "How does skill highlighting work?",
+      "Why is my skill missing?",
+      "How many skills are in the dictionary?",
+      "Why are some skills not detected?",
+      "Why was Java not highlighted?",
+      "What are the coloured words in the resume?",
+      "How do you recognise skills?",
+      "What is in the skill dictionary?"
+    ],
+    "answer": "It uses dictionary (gazetteer) matching with {skill_count} skills and their other names, so ReactJS and React.js both count as React. A skill that is not in the dictionary is not found.",
+    "follow_up": "Which NLP techniques are used?",
+    "page": "about/techniques"
+  },
+  {
+    "question": "How does the summary work?",
+    "variants": [
+      "How is the resume summarized?",
+      "What is TextRank?",
+      "How are the key sentences chosen?",
+      "Explain the summarization",
+      "Does it use extractive summarization?",
+      "How does TextRank choose sentences?",
+      "Who writes the summary?",
+      "Is the summary generated by AI?"
+    ],
+    "answer": "The summary has one profile sentence built from the extracted details, plus up to three key sentences chosen by TextRank. The sentences are copied from the resume, so the summary does not invent facts.",
+    "follow_up": "Which NLP techniques are used?",
+    "page": "about/techniques"
+  },
+  {
+    "question": "Which NLP techniques are used?",
+    "variants": [
+      "What techniques did you implement?",
+      "What methods or algorithms are used?",
+      "What is TF-IDF?",
+      "Explain the preprocessing",
+      "What technology is behind this?",
+      "What is stemming and tokenization?",
+      "What is regex used for?",
+      "Which Python libraries are used?"
+    ],
+    "answer": "Text preprocessing, TF-IDF, text classification with Logistic Regression, regular expressions, dictionary matching, cosine similarity and TextRank. The main Python libraries are scikit-learn, NLTK, NetworkX and Gradio.",
+    "follow_up": "Which model predicts the job field?",
+    "page": "about/techniques"
+  },
+  {
+    "question": "Which model predicts the job field?",
+    "variants": [
+      "What machine learning model is used?",
+      "Which classifier did you train?",
+      "Why Logistic Regression?",
+      "How does it predict the job category?",
+      "Did you compare different models?",
+      "How does it know my job field?",
+      "What is Naive Bayes or SVM used for?"
+    ],
+    "answer": "Logistic Regression on TF-IDF features. We compared it with Naive Bayes and Linear SVM. Its accuracy is close to the best, and it gives a probability for each job field.",
+    "follow_up": "How accurate is the model?",
+    "page": "about/results"
+  },
+  {
+    "question": "How accurate is the model?",
+    "variants": [
+      "What is the accuracy?",
+      "Is the prediction reliable?",
+      "Show me the results",
+      "What is the F1 result?",
+      "How good is the classifier?",
+      "How trustworthy are the predictions?",
+      "How often is the prediction wrong?",
+      "Which test did you use for the model?",
+      "What percentage does the model get right?"
+    ],
+    "answer": "Trained on the training files, Logistic Regression is {unseen_accuracy} accurate on {unseen_count} resumes with unseen wording, and {handwritten_accuracy} on {handwritten_count} handwritten-style resumes. All of this data is synthetic, so accuracy on real resumes is unknown.",
+    "follow_up": "What are the limitations?",
+    "page": "about/results"
+  },
+  {
+    "question": "What dataset is used?",
+    "variants": [
+      "Where does the data come from?",
+      "How many resumes are in the training data?",
+      "Is the data real?",
+      "How did you collect the data?",
+      "What is data augmentation?",
+      "Tell me about the corpus",
+      "Did you use Kaggle?",
+      "How big is the dataset?",
+      "What was the model trained on?"
+    ],
+    "answer": "A synthetic corpus of {train_count} training resumes in {field_count} job fields. {augmented_count} of them were made with text augmentation. It contains no real person's data.",
+    "follow_up": "Which job fields are covered?",
+    "page": "about/dataset"
+  },
+  {
+    "question": "Which job fields are covered?",
+    "variants": [
+      "What job categories can it predict?",
+      "List the job fields",
+      "Does it support healthcare or engineering resumes?",
+      "What industries are included?"
+    ],
+    "answer": "{field_count} fields: {fields}.",
+    "follow_up": "What dataset is used?",
+    "page": "about/dataset"
+  },
+  {
+    "question": "What are the limitations?",
+    "variants": [
+      "What are the weaknesses?",
+      "What can the system not do?",
+      "What are the problems of this system?",
+      "What are the disadvantages?"
+    ],
+    "answer": "The training data is synthetic, skills outside the dictionary are missed, it reads English only, scanned PDFs do not work, and the marks were chosen by us, not by recruiters.",
+    "follow_up": "What is the future work?",
+    "page": "about/limitations"
+  },
+  {
+    "question": "What are the strengths?",
+    "variants": [
+      "What are the advantages?",
+      "What are the benefits of this system?",
+      "What makes this system useful?",
+      "What is special about it?",
+      "Why should I use this?"
+    ],
+    "answer": "Every mark can be explained, it runs on a normal PC without a paid API, and the resume summary does not invent facts.",
+    "follow_up": "What are the limitations?",
+    "page": "about/limitations"
+  },
+  {
+    "question": "What is the future work?",
+    "variants": [
+      "What will you improve next?",
+      "What are the future plans?",
+      "How can the system be improved in the future?",
+      "What would you add in the next version?",
+      "What new features are planned?"
+    ],
+    "answer": "Train on real resumes with permission, learn the marks from recruiter ratings, add OCR for scanned files and support Malay.",
+    "follow_up": "What are the limitations?",
+    "page": "about/limitations"
+  },
+  {
+    "question": "Is my resume private?",
+    "variants": [
+      "Is my data safe?",
+      "Do you store my resume?",
+      "Is my file sent to the internet?",
+      "Who can see my resume?",
+      "Is my file uploaded online?",
+      "What about privacy and security?",
+      "Do you keep a copy of my resume?",
+      "Do you save or delete my file?",
+      "Do you share my personal information?"
+    ],
+    "answer": "Your resume is processed on the computer that runs this portal. The system does not send it to an outside service.",
+    "follow_up": "Is the rating fair?",
+    "page": "about/limitations"
+  },
+  {
+    "question": "Is the rating fair?",
+    "variants": [
+      "Is the system biased?",
+      "Does it use gender or age?",
+      "Does my university affect the rating?",
+      "Can it decide who to hire?",
+      "Is it biased against women?",
+      "Does it discriminate by gender, race or age?",
+      "Can employers use it to reject people?"
+    ],
+    "answer": "The marks never use name, gender, age or university. Still, the marks were chosen by us, so treat the rating as a reading aid. A person should make the hiring decision.",
+    "follow_up": "How is the rating calculated?",
+    "page": "about/rating"
+  },
+  {
+    "question": "What languages are supported?",
+    "variants": [
+      "Can it read Malay resumes?",
+      "Does it support Chinese?",
+      "Is it English only?",
+      "Can it understand Bahasa Melayu?",
+      "Which language must the resume be in?",
+      "Can it translate my resume?"
+    ],
+    "answer": "English only, and it does not translate. Malay support is part of our future work.",
+    "follow_up": "What is the future work?",
+    "page": "about/limitations"
+  },
+  {
+    "question": "How does this chatbot work?",
+    "variants": [
+      "Are you an AI?",
+      "Who are you?",
+      "How do you answer questions?",
+      "Do you use Llama or ChatGPT?",
+      "What can I ask you?",
+      "What can you do?"
+    ],
+    "answer": "I compare your question with a file of prepared questions, using TF-IDF and cosine similarity, and show the closest answer. If the Llama option is on, a local Llama model replies in its own words, using the closest answers as notes.",
+    "follow_up": "What is Resume Analyzer?",
+    "page": "about/techniques"
+  },
+  {
+    "question": "Who made this project?",
+    "variants": [
+      "Who are the developers?",
+      "Who are the group members?",
+      "Who created this system?",
+      "Who built this website?",
+      "Which course is this for?",
+      "Who is the author?",
+      "Which university or students made this?"
+    ],
+    "answer": "A student group made it for BAXI3413 Natural Language Processing.",
+    "follow_up": "What is Resume Analyzer?",
+    "page": "about/overview"
+  }
+]

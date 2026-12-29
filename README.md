@@ -2,7 +2,9 @@
 
 BAXI3413 Natural Language Processing: group project.
 
-Upload one resume and get a **rating out of 100**, a **summary** and its **skills highlighted**. Add a job description to also see how well the resume fits the job. Everything is in one Python notebook with a Gradio interface, and it runs on your own PC.
+Upload one resume and get a **rating out of 100**, a **summary** and its **skills highlighted**. Add a job description to also see how well the resume fits the job. Everything is in one Python notebook with a Gradio website portal, and it runs on your own PC.
+
+The portal has four pages: **Home**, **Analyzer**, **About** and **Chatbot**. The chatbot answers common questions about the project and opens the related page.
 
 ![Gradio interface](docs/gradio_interface.png)
 
@@ -14,9 +16,11 @@ Upload one resume and get a **rating out of 100**, a **summary** and its **skill
 2. Open `Resume_Analyzer.ipynb` and select your Python kernel at the top right.
 3. Click **Run All**.
 4. The interface opens in the browser after about a minute. If not, open the `http://127.0.0.1:...` address shown under the last code cell.
-5. Click the example, or choose your own resume, then click **Analyze resume**.
+5. Open the **Analyzer** page. Click the example, or choose your own resume, then click **Analyze resume**.
 
 **Libraries:** the first code cell uses `%pip install`, which installs only what is missing. Internet is needed only for that. No NLTK data or model needs to be downloaded.
+
+**Llama for the chatbot (optional):** the chatbot works without it. To use it, install [Ollama](https://ollama.com/download), start it, run `ollama pull llama3.2:1b` in a terminal, then tick the Llama box on the Chatbot page.
 
 **To stop:** close the notebook or restart the kernel.
 
@@ -32,6 +36,7 @@ dataset/
   test_unseen_wording.csv      360 test resumes
   test_handwritten.csv         24 test resumes in a different style
   skills.csv                   320 skills with other names
+  chatbot_qa.json              21 chatbot questions with other wordings, answers and pages
   resumes_100/                 the 100 augmented resumes as Word files
   samples/                     example resume and job description
   generator/                   Python scripts that created the dataset (optional)
@@ -60,7 +65,8 @@ USING IT   resume file -> text -> extract information and skills -> predict fiel
 | 9. Rating | Marking scheme and cosine similarity | `rate_quality`, `rate_match` |
 | 10. Summary | TextRank (PageRank on sentences) | `key_sentences` |
 | 11. Full pipeline | Joins steps 6 to 10 | `analyze` |
-| 12. Interface | Gradio Blocks | `run_interface` |
+| 12. Chatbot | TF-IDF, cosine similarity, optional Llama | `match_question`, `ask_llama`, `chatbot_answer` |
+| 13. Website portal | Gradio Blocks and Tabs | `run_interface`, `chat`, `open_page` |
 
 ### Theory in brief
 
@@ -96,6 +102,16 @@ Accuracy, with macro F1 in brackets, after training on the 1,540 training resume
 
 ![Confusion matrix](docs/confusion_matrix.png)
 
+### Chatbot
+
+![Chatbot page](docs/chatbot.png)
+
+A question is compared with every wording in `chatbot_qa.json`. At a score of 0.5 or more the chatbot answers. From 0.3 to 0.5 it asks "Did you mean ...?". Below that it says it does not know.
+
+With the Llama option on, Llama replies in its own words and uses the three closest answers as notes. It can still be wrong. If it states a number that is not in the matching prepared answer, the prepared answer is shown instead.
+
+It was tested on 20 new questions: **17** correct, **1** where it suggested the right question, and **2** wrong. The set is small, so treat this as a rough figure. The answers of the Llama option were not scored.
+
 ## 6. Rating
 
 The rating is a **fixed marking scheme, not machine learning**. The predicted job field does not affect it. Name, gender, age and university are never used.
@@ -119,6 +135,7 @@ Bands: 80 or more Excellent, 65 Strong, 50 Fair, below 50 Needs work.
 
 ## 7. Change it
 
+- **Add a chatbot question:** add an entry to `dataset/chatbot_qa.json`. `page` is the page to open and `follow_up` must be another question in the file.
 - **Add a skill:** add a row to `dataset/skills.csv`. Separate other names with `;`. Use `yes` in `case_sensitive` for skills that are also ordinary words.
 - **Change the marks:** edit `rate_quality` in step 9.
 - **Use another corpus:** replace the CSV files. Keep the `Category` and `Resume` columns.
@@ -146,6 +163,7 @@ Use it as a reading aid. A person should make the hiring decision.
 | `ModuleNotFoundError` | Run the `%pip install` cell, then restart the kernel and Run All |
 | VS Code asks to install `ipykernel` | Click **Install** |
 | "Almost no text was found" | The PDF is a scan; export it from Word |
+| "Llama is not running" | Start the Ollama app, or untick the Llama box |
 | Browser does not open | Open the address shown under the last code cell |
 
 ## 10. References
