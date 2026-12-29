@@ -1,6 +1,6 @@
 """Create 100 full SYNTHETIC resumes with text augmentation.
 
-Usage:  python training/augment_resumes.py
+Usage:  python dataset/generator/augment_resumes.py
 
 A base resume is composed for each job field, then varied with three "easy data
 augmentation" operations (Wei & Zou, 2019):
@@ -9,8 +9,8 @@ augmentation" operations (Wei & Zou, 2019):
   3. random deletion      - some bullets are dropped
 
 Outputs
-  training/data/augmented_100.csv   File, Category, Original, Resume (augmented)
-  training/data/resumes_100/*.docx  the augmented resumes, ready to upload
+  dataset/train_augmented_100.csv   File, Category, Original, Resume (augmented)
+  dataset/resumes_100/*.docx        the augmented resumes, ready to upload
 
 Only the TRAINING vocabulary is used, so the held-out test stays fair.
 Names, employers and contact details are invented.
@@ -137,7 +137,7 @@ def main():
     folder.mkdir(parents=True)
 
     fields = list(DOMAINS)
-    with open(DATA / "augmented_100.csv", "w", newline="", encoding="utf-8") as f:
+    with open(DATA / "train_augmented_100.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["File", "Category", "Original", "Resume"])
         for i in range(COUNT):
