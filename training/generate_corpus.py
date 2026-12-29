@@ -72,13 +72,19 @@ def write_csv(path, rng, vocab, per_field, show_degree):
     print("wrote", path)
 
 
-def main():
-    rng = random.Random(SEED)
+def split_vocabulary(rng):
+    """Return (training, held-out) vocabularies with no shared titles, skills or duties."""
     train, heldout = {}, {}
     for field, lists in DOMAINS.items():
         train[field], heldout[field] = {}, {}
         for kind in ("titles", "skills", "duties"):
             train[field][kind], heldout[field][kind] = split(lists[kind], rng)
+    return train, heldout
+
+
+def main():
+    rng = random.Random(SEED)
+    train, heldout = split_vocabulary(rng)
     DATA.mkdir(exist_ok=True)
     write_csv(DATA / "synthetic_train.csv", rng, train, per_field=120, show_degree=True)
     write_csv(DATA / "synthetic_heldout.csv", rng, heldout, per_field=30, show_degree=False)
