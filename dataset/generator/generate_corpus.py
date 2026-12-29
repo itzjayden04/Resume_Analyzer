@@ -1,13 +1,13 @@
 """Write a SYNTHETIC labelled resume corpus from domains.py.
 
-Usage:  python training/generate_corpus.py
+Usage:  python dataset/generator/generate_corpus.py
 
 Produces two files whose bullet points, titles and skills do not overlap, so
 evaluating on the second measures generalisation to unseen wording rather than
 memorised phrases:
 
-  data/synthetic_train.csv    built from about 70% of each vocabulary list
-  data/synthetic_heldout.csv  built from the remaining 30%
+  dataset/train.csv                built from about 70% of each vocabulary list
+  dataset/test_unseen_wording.csv  built from the remaining 30%
 
 No real person's data is used.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 
 from domains import DOMAINS, SHARED_DUTIES, SHARED_SKILLS, SUMMARIES
 
-DATA = Path(__file__).parent / "data"
+DATA = Path(__file__).resolve().parent.parent  # the dataset folder
 SEED = 42
 NOISE = 0.12  # chance that a bullet or skill is borrowed from another field
 
@@ -86,8 +86,8 @@ def main():
     rng = random.Random(SEED)
     train, heldout = split_vocabulary(rng)
     DATA.mkdir(exist_ok=True)
-    write_csv(DATA / "synthetic_train.csv", rng, train, per_field=120, show_degree=True)
-    write_csv(DATA / "synthetic_heldout.csv", rng, heldout, per_field=30, show_degree=False)
+    write_csv(DATA / "train.csv", rng, train, per_field=120, show_degree=True)
+    write_csv(DATA / "test_unseen_wording.csv", rng, heldout, per_field=30, show_degree=False)
 
 
 if __name__ == "__main__":

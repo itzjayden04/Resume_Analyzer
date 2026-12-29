@@ -1,0 +1,321 @@
+skill,category,aliases,case_sensitive
+Python,Programming,,no
+Java,Programming,,no
+JavaScript,Programming,JS; ES6,no
+TypeScript,Programming,,no
+C++,Programming,cpp,no
+C#,Programming,c sharp,no
+C,Programming,C programming; C language,no
+R,Programming,R programming; RStudio; R language,no
+Go,Programming,Golang,no
+PHP,Programming,,no
+Ruby,Programming,,no
+Swift,Programming,,yes
+Kotlin,Programming,,no
+Rust,Programming,,yes
+Scala,Programming,,no
+Dart,Programming,,yes
+MATLAB,Programming,,no
+Perl,Programming,,no
+Bash,Programming,shell scripting; shell script,no
+PowerShell,Programming,,no
+VBA,Programming,,no
+SQL,Programming,,no
+HTML,Programming,HTML5,no
+CSS,Programming,CSS3,no
+Assembly language,Programming,,no
+React,Frameworks & Web,React.js; ReactJS,no
+React Native,Frameworks & Web,,no
+Angular,Frameworks & Web,AngularJS,no
+Vue.js,Frameworks & Web,Vue; VueJS,no
+Next.js,Frameworks & Web,NextJS,no
+Node.js,Frameworks & Web,NodeJS,no
+Express.js,Frameworks & Web,ExpressJS,no
+Django,Frameworks & Web,,no
+Flask,Frameworks & Web,,yes
+FastAPI,Frameworks & Web,,no
+Spring Boot,Frameworks & Web,Spring Framework; Spring,yes
+Laravel,Frameworks & Web,,no
+Ruby on Rails,Frameworks & Web,,no
+.NET,Frameworks & Web,ASP.NET; dotnet,no
+jQuery,Frameworks & Web,,no
+Bootstrap,Frameworks & Web,,no
+Tailwind CSS,Frameworks & Web,Tailwind,no
+Flutter,Frameworks & Web,,no
+Android,Frameworks & Web,Android Studio,no
+iOS,Frameworks & Web,,yes
+WordPress,Frameworks & Web,,no
+REST APIs,Frameworks & Web,REST API; RESTful APIs; RESTful API; RESTful,no
+GraphQL,Frameworks & Web,,no
+Microservices,Frameworks & Web,,no
+Unity,Frameworks & Web,Unity3D,yes
+Unreal Engine,Frameworks & Web,,no
+Machine learning,Data & AI,ML,no
+Deep learning,Data & AI,,no
+Natural language processing,Data & AI,NLP,no
+Computer vision,Data & AI,,no
+Artificial intelligence,Data & AI,AI,no
+Generative AI,Data & AI,large language models; LLM; LLMs,no
+Data analysis,Data & AI,data analytics,no
+Data visualization,Data & AI,data visualisation,no
+Data mining,Data & AI,,no
+Data engineering,Data & AI,,no
+Statistics,Data & AI,statistical analysis,no
+TensorFlow,Data & AI,,no
+PyTorch,Data & AI,,no
+Keras,Data & AI,,no
+scikit-learn,Data & AI,sklearn,no
+pandas,Data & AI,,no
+NumPy,Data & AI,,no
+spaCy,Data & AI,,no
+NLTK,Data & AI,,no
+Hugging Face,Data & AI,,no
+OpenCV,Data & AI,,no
+Power BI,Data & AI,PowerBI,no
+Tableau,Data & AI,,no
+Looker,Data & AI,,no
+Apache Spark,Data & AI,PySpark; Spark,yes
+Hadoop,Data & AI,,no
+Kafka,Data & AI,Apache Kafka,no
+Airflow,Data & AI,,no
+ETL,Data & AI,,no
+A/B testing,Data & AI,,no
+Forecasting,Data & AI,,no
+SPSS,Data & AI,,no
+SAS,Data & AI,,no
+Jupyter,Data & AI,Jupyter Notebook,no
+Google Analytics,Data & AI,,no
+MySQL,Databases,,no
+PostgreSQL,Databases,Postgres,no
+MongoDB,Databases,,no
+Oracle Database,Databases,Oracle DB; Oracle,yes
+SQL Server,Databases,MSSQL; MS SQL,no
+SQLite,Databases,,no
+Redis,Databases,,no
+Firebase,Databases,,no
+NoSQL,Databases,,no
+Snowflake,Databases,,no
+BigQuery,Databases,,no
+Elasticsearch,Databases,,no
+Data warehousing,Databases,data warehouse,no
+AWS,"Cloud, DevOps & IT",Amazon Web Services,no
+Azure,"Cloud, DevOps & IT",Microsoft Azure,no
+Google Cloud,"Cloud, DevOps & IT",GCP; Google Cloud Platform,no
+Docker,"Cloud, DevOps & IT",,no
+Kubernetes,"Cloud, DevOps & IT",K8s,no
+Terraform,"Cloud, DevOps & IT",,no
+Jenkins,"Cloud, DevOps & IT",,no
+CI/CD,"Cloud, DevOps & IT",continuous integration,no
+Git,"Cloud, DevOps & IT",,no
+GitHub,"Cloud, DevOps & IT",,no
+GitLab,"Cloud, DevOps & IT",,no
+Linux,"Cloud, DevOps & IT",Ubuntu,no
+Windows Server,"Cloud, DevOps & IT",,no
+Active Directory,"Cloud, DevOps & IT",,no
+VMware,"Cloud, DevOps & IT",,no
+Networking,"Cloud, DevOps & IT",computer networking,no
+TCP/IP,"Cloud, DevOps & IT",,no
+Cisco,"Cloud, DevOps & IT",CCNA,no
+VPN,"Cloud, DevOps & IT",,no
+Firewalls,"Cloud, DevOps & IT",firewall,no
+Cybersecurity,"Cloud, DevOps & IT",cyber security; information security,no
+Network security,"Cloud, DevOps & IT",,no
+Penetration testing,"Cloud, DevOps & IT",pentesting,no
+SIEM,"Cloud, DevOps & IT",,no
+Splunk,"Cloud, DevOps & IT",,no
+Incident response,"Cloud, DevOps & IT",,no
+Technical support,"Cloud, DevOps & IT",IT support,no
+Troubleshooting,"Cloud, DevOps & IT",,no
+ITIL,"Cloud, DevOps & IT",,no
+Agile,Software Practice,,no
+Scrum,Software Practice,,no
+Kanban,Software Practice,,no
+Jira,Software Practice,,no
+Unit testing,Software Practice,,no
+Test automation,Software Practice,automated testing; Selenium,no
+Quality assurance,Software Practice,,no
+Object-oriented programming,Software Practice,object oriented programming; OOP,no
+Data structures,Software Practice,,no
+Algorithms,Software Practice,,no
+System design,Software Practice,,no
+API design,Software Practice,,no
+Technical documentation,Software Practice,technical writing,no
+Accounting,Finance & Business,,no
+Financial reporting,Finance & Business,financial statements,no
+Financial modelling,Finance & Business,financial modeling,no
+Financial analysis,Finance & Business,,no
+Bookkeeping,Finance & Business,,no
+Auditing,Finance & Business,audit; audits,no
+Taxation,Finance & Business,tax returns,no
+Budgeting,Finance & Business,,no
+Accounts payable,Finance & Business,,no
+Accounts receivable,Finance & Business,,no
+Reconciliation,Finance & Business,bank reconciliation,no
+General ledger,Finance & Business,,no
+IFRS,Finance & Business,MFRS; GAAP,no
+Valuation,Finance & Business,,no
+Risk management,Finance & Business,,no
+Cost control,Finance & Business,,no
+SAP,Finance & Business,,no
+QuickBooks,Finance & Business,,no
+Xero,Finance & Business,,no
+Excel,Finance & Business,Microsoft Excel; MS Excel,yes
+Business analysis,Finance & Business,,no
+Business development,Finance & Business,,no
+Strategic planning,Finance & Business,,no
+Procurement,Finance & Business,,no
+Supply chain,Finance & Business,supply chain management,no
+Inventory management,Finance & Business,inventory control,no
+Logistics,Finance & Business,,no
+Operations management,Finance & Business,,no
+Digital marketing,Sales & Marketing,,no
+Social media marketing,Sales & Marketing,social media management; social media,no
+Content marketing,Sales & Marketing,content creation,no
+SEO,Sales & Marketing,search engine optimization; search engine optimisation,no
+Google Ads,Sales & Marketing,AdWords,no
+Email marketing,Sales & Marketing,,no
+Copywriting,Sales & Marketing,,no
+Branding,Sales & Marketing,brand management,no
+Market research,Sales & Marketing,,no
+Public relations,Sales & Marketing,,no
+CRM,Sales & Marketing,customer relationship management,no
+Salesforce,Sales & Marketing,,no
+HubSpot,Sales & Marketing,,no
+Lead generation,Sales & Marketing,,no
+Account management,Sales & Marketing,key account management,no
+Negotiation,Sales & Marketing,,no
+Sales management,Sales & Marketing,sales strategy,no
+Campaign management,Sales & Marketing,,no
+Merchandising,Sales & Marketing,,no
+E-commerce,Sales & Marketing,ecommerce,no
+Recruitment,Human Resources,recruiting; talent acquisition,no
+Onboarding,Human Resources,,no
+Employee relations,Human Resources,,no
+Performance management,Human Resources,performance appraisals,no
+Payroll,Human Resources,,no
+HRIS,Human Resources,,no
+Workday,Human Resources,,no
+Labour law,Human Resources,labor law; employment law,no
+Compensation and benefits,Human Resources,,no
+Training and development,Human Resources,,no
+Employee engagement,Human Resources,,no
+Workforce planning,Human Resources,,no
+Patient care,Healthcare,,no
+Vital signs,Healthcare,,no
+Medication administration,Healthcare,,no
+Phlebotomy,Healthcare,,no
+Electronic health records,Healthcare,EHR; EMR,no
+Infection control,Healthcare,,no
+Triage,Healthcare,,no
+Wound care,Healthcare,,no
+First aid,Healthcare,,no
+CPR,Healthcare,,no
+BLS,Healthcare,Basic Life Support,no
+ACLS,Healthcare,,no
+Clinical research,Healthcare,,no
+Patient education,Healthcare,,no
+Pharmacology,Healthcare,,no
+Lesson planning,Education,lesson plans,no
+Classroom management,Education,,no
+Curriculum development,Education,curriculum design,no
+Student assessment,Education,,no
+Tutoring,Education,,no
+Special education,Education,,no
+E-learning,Education,,no
+Google Classroom,Education,,no
+Moodle,Education,,no
+Instructional design,Education,,no
+AutoCAD,Engineering,,no
+SolidWorks,Engineering,,no
+CATIA,Engineering,,no
+ANSYS,Engineering,,no
+Revit,Engineering,,no
+PLC,Engineering,PLC programming,no
+Six Sigma,Engineering,,no
+Lean manufacturing,Engineering,Kaizen,no
+Quality control,Engineering,,no
+Structural analysis,Engineering,,no
+CNC,Engineering,,no
+HVAC,Engineering,,no
+Circuit design,Engineering,,no
+PCB design,Engineering,,no
+Embedded systems,Engineering,,no
+Arduino,Engineering,,no
+Raspberry Pi,Engineering,,no
+IoT,Engineering,Internet of Things,no
+Robotics,Engineering,,no
+Preventive maintenance,Engineering,,no
+Occupational safety,Engineering,OSHA; workplace safety,no
+Root cause analysis,Engineering,,no
+Primavera,Engineering,,no
+Photoshop,Design & Media,Adobe Photoshop,no
+Illustrator,Design & Media,Adobe Illustrator,yes
+InDesign,Design & Media,,no
+Figma,Design & Media,,no
+Adobe XD,Design & Media,,no
+Premiere Pro,Design & Media,,no
+After Effects,Design & Media,,no
+Canva,Design & Media,,no
+Blender,Design & Media,,no
+UI/UX design,Design & Media,UI/UX; UX design; UI design; user experience,no
+User research,Design & Media,usability testing,no
+Wireframing,Design & Media,wireframes,no
+Prototyping,Design & Media,,no
+Typography,Design & Media,,no
+Graphic design,Design & Media,,no
+Illustration,Design & Media,,no
+Photography,Design & Media,,no
+Video editing,Design & Media,,no
+Motion graphics,Design & Media,,no
+Animation,Design & Media,,no
+Customer service,Hospitality & Service,customer support,no
+Food preparation,Hospitality & Service,,no
+Food safety,Hospitality & Service,food hygiene,no
+HACCP,Hospitality & Service,,no
+Menu planning,Hospitality & Service,,no
+Guest relations,Hospitality & Service,,no
+Event planning,Hospitality & Service,event management,no
+Catering,Hospitality & Service,,no
+Housekeeping,Hospitality & Service,,no
+POS,Hospitality & Service,point of sale,no
+Reservations,Hospitality & Service,,no
+Baking,Hospitality & Service,,no
+Bartending,Hospitality & Service,,no
+Legal research,Legal,,no
+Contract drafting,Legal,,no
+Litigation,Legal,,no
+Legal writing,Legal,,no
+Corporate law,Legal,,no
+Regulatory compliance,Legal,,no
+Due diligence,Legal,,no
+Intellectual property,Legal,,no
+Case management,Legal,,no
+Mediation,Legal,,no
+Conveyancing,Legal,,no
+Contract negotiation,Legal,,no
+Microsoft Office,Office & Tools,MS Office; Office 365; Microsoft 365,no
+PowerPoint,Office & Tools,,no
+Microsoft Word,Office & Tools,MS Word,no
+Google Workspace,Office & Tools,Google Sheets,no
+Notion,Office & Tools,,no
+Trello,Office & Tools,,no
+Data entry,Office & Tools,,no
+Leadership,Soft Skills,,no
+Communication,Soft Skills,communication skills,no
+Teamwork,Soft Skills,team player,no
+Problem solving,Soft Skills,problem-solving,no
+Critical thinking,Soft Skills,,no
+Time management,Soft Skills,,no
+Project management,Soft Skills,,no
+Stakeholder management,Soft Skills,,no
+Public speaking,Soft Skills,,no
+Presentation,Soft Skills,presentation skills,no
+Adaptability,Soft Skills,,no
+Creativity,Soft Skills,,no
+Mentoring,Soft Skills,,no
+Conflict resolution,Soft Skills,,no
+Decision making,Soft Skills,decision-making,no
+Attention to detail,Soft Skills,,no
+Analytical skills,Soft Skills,analytical thinking,no
+Interpersonal skills,Soft Skills,,no
+Multitasking,Soft Skills,,no

@@ -1,274 +1,155 @@
 # Resume Analyzer
 
-A university NLP project. Upload one resume and get a **rating out of 100**, a **summary** and its **skills highlighted** in the text. Paste a job description as well and it also scores how well the candidate fits the job.
+BAXI3413 Natural Language Processing: group project.
 
-Everything runs in the browser: the site has no server, needs no API key, and **the resume never leaves the user's device**.
+Upload one resume and get a **rating out of 100**, a **summary** and its **skills highlighted**. Add a job description to also see how well the resume fits the job. Everything is in one Python notebook with a Gradio interface, and it runs on your own PC.
 
-![Report for the sample resume](docs/screenshot.png)
+![Gradio interface](docs/gradio_interface.png)
 
-## Contents
+## 1. How to run
 
-1. [Run it locally](#1-run-it-locally)
-2. [Deploy to Netlify](#2-deploy-to-netlify)
-3. [Use it](#3-use-it)
-4. [How it works](#4-how-it-works)
-5. [The rating](#5-the-rating)
-6. [The trained model](#6-the-trained-model)
-7. [Project files](#7-project-files)
-8. [Tests](#8-tests)
-9. [Strengths and weaknesses](#9-strengths-and-weaknesses)
-10. [Notes for the presentation](#10-notes-for-the-presentation)
-11. [Troubleshooting](#11-troubleshooting)
-12. [Credits](#12-credits)
+**You need:** Python 3.10 or later, and VS Code (with the Python and Jupyter extensions) or Jupyter Notebook.
 
-## 1. Run it locally
+1. Open the **project folder** in VS Code (*File > Open Folder*).
+2. Open `Resume_Analyzer.ipynb` and select your Python kernel at the top right.
+3. Click **Run All**.
+4. The interface opens in the browser after about a minute. If not, open the `http://127.0.0.1:...` address shown under the last code cell.
+5. Click the example, or choose your own resume, then click **Analyze resume**.
 
-### Quickest: double-click one file
+**Libraries:** the first code cell uses `%pip install`, which installs only what is missing. Internet is needed only for that. No NLTK data or model needs to be downloaded.
 
-Open **`offline/ResumeAnalyzer.html`** in Chrome, Edge, Firefox or Safari. It contains the whole website and needs no installation, server or internet.
+**To stop:** close the notebook or restart the kernel.
 
-### From the source code
-
-**You need:** Python 3.9 or later and a current version of Chrome, Edge, Firefox or Safari. There is nothing to install.
-
-```bash
-python serve.py
-```
-
-Open <http://localhost:8000>. On macOS or Linux the command may be `python3`.
-
-Double-clicking `site/index.html` does not work, because browsers block JavaScript modules on `file://` pages.
-
-| Task | Also needs |
-|---|---|
-| Run or host the site | nothing |
-| Retrain the model | Python 3.10+ and `pip install -r training/requirements.txt` |
-| Run the tests | Node.js 20.16+ (no `npm install`) |
-| Rebuild the offline file | Node.js and internet: `npx --yes --package=esbuild@0.28.2 -- node offline/build.mjs`. Do this after any change in `site`. |
-
-## 2. Deploy to Netlify
-
-**Drag and drop:** sign in, open <https://app.netlify.com/drop>, and drop the **`site`** folder on the page. Drop only `site`, not the whole project.
-
-**From GitHub:** choose *Add new site > Import an existing project* and pick this repository. `netlify.toml` already tells Netlify to publish `site`; leave the build command empty.
-
-Netlify hosts static files and does not run Python servers such as Flask. That is why the model is trained in Python but runs in JavaScript.
-
-## 3. Use it
-
-1. Choose or drop **one** resume, up to 10 MB.
-2. Optionally paste a job description.
-3. Select **Analyze resume**. **Try a sample** fills in both for a quick demo.
-
-| Format | Notes |
-|---|---|
-| PDF | Must contain real text. Scanned images are rejected with an explanation (no OCR). |
-| DOCX | Includes text in page headers and text boxes |
-| DOC | Word 97-2003 |
-| ODT, RTF, TXT, MD, HTML | |
-
-Password-protected files are not supported. The analysis is designed for English resumes.
-
-## 4. How it works
+## 2. Project files
 
 ```
-file ─> extract.js ─> plain text
-                        ├─> sections.js    sections, name, contact, degree, years
-                        ├─> skills.js      skills and their positions
-                        ├─> classifier.js  job field (our trained model)
-                        ├─> scorer.js      quality and job match
-                        └─> summarizer.js  profile sentence and key sentences
-                                 └─> app.js draws the report
+Resume_Analyzer.ipynb          the whole system, step by step
+README.md                      this manual
+docs/                          screenshot and charts
+dataset/
+  train.csv                    1,440 training resumes
+  train_augmented_100.csv      100 augmented training resumes (text before and after)
+  test_unseen_wording.csv      360 test resumes
+  test_handwritten.csv         24 test resumes in a different style
+  skills.csv                   320 skills with other names
+  resumes_100/                 the 100 augmented resumes as Word files
+  samples/                     example resume and job description
+  generator/                   Python scripts that created the dataset (optional)
 ```
 
-| NLP technique | Used for | Where |
+## 3. Pipeline
+
+```
+TRAINING   corpus -> preprocess -> TF-IDF -> compare 3 classifiers -> final model
+                                                                        |
+USING IT   resume file -> text -> extract information and skills -> predict field
+                                        |
+                                        +-> rating -> summary -> Gradio interface
+```
+
+| Notebook step | Technique | Main functions |
 |---|---|---|
-| Text normalisation, tokenising, stop-word removal, stemming | Preparing text | `nlp.js` |
-| Rules and regular expressions | Sections, contact details, degree, years of experience | `sections.js` |
-| Dictionary (gazetteer) matching with aliases | Skill extraction and highlighting | `skills.js` |
-| TF-IDF on single words and word pairs | Turning text into numbers | `nlp.js` |
-| Logistic regression, trained by us | Predicting the job field | `classifier.js` |
-| Cosine similarity | Comparing resume with job description | `scorer.js` |
-| TextRank (graph ranking) with redundancy control (MMR) | Choosing key sentences | `summarizer.js` |
+| 1. Install and import | `%pip install` | |
+| 2. Load corpus | pandas | `load_corpus` |
+| 3. Preprocess | Lowercase, tokenise, remove stop words, Porter stemming | `preprocess` |
+| 4. Text to numbers | TF-IDF, single words and word pairs | `make_vectorizer` |
+| 5. Train and test | Naive Bayes, Linear SVM, Logistic Regression | `field_model` |
+| 6. Read a file | pdfplumber, python-docx, striprtf | `read_resume` |
+| 7. Extract information | Regular expressions and rules | `extract_info` |
+| 8. Extract skills | Dictionary (gazetteer) matching | `find_skills` |
+| 9. Rating | Marking scheme and cosine similarity | `rate_quality`, `rate_match` |
+| 10. Summary | TextRank (PageRank on sentences) | `key_sentences` |
+| 11. Full pipeline | Joins steps 6 to 10 | `analyze` |
+| 12. Interface | Gradio Blocks | `run_interface` |
 
-**TF-IDF.** A term counts more if it is frequent in this resume and rare across resumes: `(1 + ln tf) × idf`, scaled so that long resumes gain no advantage.
+### Theory in brief
 
-**Skill matching.** `skills.json` maps written forms to one skill, so "ReactJS" and "React.js" both count as React. Short names need context: "R" counts in "Python, R, SQL" but not in "R&D".
+- **Preprocessing** makes different forms of a word equal: "audited" and "auditing" both become "audit".
+- **TF-IDF** gives a high weight to words that are frequent in one resume but rare in others: `(1 + ln tf) × idf`.
+- **Logistic regression** learns a weight for every word in each job field and turns the totals into probabilities.
+- **Cosine similarity** measures the angle between two TF-IDF vectors: 0 means no shared words, 1 means the same direction.
+- **TextRank** links similar sentences in a graph and uses PageRank to find the most central ones. It copies sentences, so nothing is invented.
 
-**Years of experience.** Date ranges in the experience section are merged, so two jobs held at once are not counted twice.
+## 4. Dataset
 
-**Summary.** The first part is a template filled with extracted facts. The bullets are sentences copied from the resume: TextRank links sentences that share important words and picks the most central ones, with a small bonus for sentences containing numbers. It is *extractive*, so it cannot invent claims about a candidate.
+The corpus has 12 balanced job fields. **It is synthetic**: the training and unseen-wording files were generated by the scripts in `dataset/generator`, and the 24 test resumes were written for this project with AI assistance. No real person's data is included.
 
-## 5. The rating
+![Training resumes per job field](docs/corpus.png)
 
-**Resume quality (100 points)**
+**Text augmentation.** The 100 resumes in `train_augmented_100.csv` were varied with synonym replacement, swapping bullets and deleting bullets (Wei & Zou, 2019).
 
-| Part | Points | How they are earned |
-|---|---|---|
-| Contact details | 10 | Email 5, phone 3, LinkedIn/GitHub/portfolio link 2 |
-| Structure | 20 | Experience or projects 7, education 5, skills 5, summary 3 |
-| Skills | 25 | 17 for breadth (full at 12 skills), 8 for skills shown in work or projects (full at half) |
-| Experience and impact | 30 | 12 for years (full at 5; a projects section earns at least 5), 10 for bullets with numbers (full at 30%), 8 for bullets starting with an action verb (full at 50%) |
-| Writing | 15 | Length 6 (300 to 1,100 words), concise bullets 4, few first-person words or clichés 5 |
+**Fair testing.** `test_unseen_wording.csv` uses job titles, skills and bullets that are not in the training files.
 
-**Job match (100 points):** 65% is the share of the job's skills found in the resume, and 35% is TF-IDF cosine similarity. A similarity of 0.30 or more earns full marks. We chose that ceiling by comparing six short resumes with four job adverts: relevant pairs scored 0.09 to 0.41 and unrelated pairs 0.03 or less.
+## 5. Results
 
-**Overall rating:** resume quality alone, or 60% job match + 40% quality when a job description is given.
+Accuracy, with macro F1 in brackets, after training on the 1,540 training resumes:
 
-**Bands:** 80+ Excellent, 65+ Strong, 50+ Fair, otherwise Needs work.
-
-The weights are our own design decisions, **not learned from data**, because we have no resumes labelled with expert scores. They are all in `site/js/scorer.js`. Name, gender, age, nationality and university are never used.
-
-## 6. The trained model
-
-The model predicts one of 12 job fields. The prediction appears in the report with the words that influenced it. It does **not** affect the rating.
-
-### Data
-
-| File in `training/data` | Resumes | Purpose |
-|---|---|---|
-| `synthetic_train.csv` | 1,440 | Training |
-| `augmented_100.csv` | 100 | Training: full resumes varied by text augmentation |
-| `synthetic_heldout.csv` | 360 | Testing with bullets, titles and skills absent from training |
-| `handwritten_test.csv` | 24 | Testing on free-form text; never trained on |
-
-> **These resumes are not real.** `generate_corpus.py` writes the synthetic ones from the word lists in `domains.py`, and the 24 test resumes were also written for this project (with AI assistance). This avoids privacy and licence problems, but real-world accuracy is unknown until the model is tested on real resumes. Say so in the presentation.
-
-**The 100 augmented resumes.** `augment_resumes.py` composes a full resume for each entry (8 or 9 per field) and varies it with three *easy data augmentation* operations: synonym replacement, random swap of bullets and random deletion of bullets. The CSV holds the text before (`Original`) and after (`Resume`), so the effect can be shown. The same resumes are in `training/data/resumes_100` as Word files that can be uploaded to the site. They use only the training vocabulary, so the held-out test stays fair.
-
-### Results
-
-Accuracy / macro F1, after training on the two training files only:
-
-| Model | 5-fold CV accuracy | Unseen wording (360) | Handwritten (24) |
+| Model | 5-fold cross-validation | Unseen wording (360) | Handwritten (24) |
 |---|---|---|---|
-| Multinomial Naive Bayes | 1.000 | 0.839 / 0.831 | 0.708 / 0.700 |
-| Linear SVM | 1.000 | 0.872 / 0.867 | 0.750 / 0.733 |
-| **Logistic Regression (used)** | 1.000 | 0.861 / 0.857 | 0.750 / 0.733 |
+| Naive Bayes | 1.000 | 0.858 (0.848) | 0.667 (0.656) |
+| Linear SVM | 1.000 | 0.892 (0.889) | 0.792 (0.792) |
+| **Logistic Regression (used)** | 1.000 | 0.881 (0.876) | 0.750 (0.711) |
 
-The exported model is refitted on all 1,900 synthetic resumes and gets 22 of the 24 handwritten resumes right (0.917). With 24 examples, one resume changes accuracy by about 4 points, so treat that figure as rough.
+- **Cross-validation is misleading here.** Its folds share phrases that the model can memorise. The other two tests use new wording.
+- **Logistic Regression is used** because its accuracy is close to the best and it gives a probability for each field. When the best probability is below 30%, the summary does not name a field.
+- The final model is trained again on all 1,900 synthetic resumes and gets **21** of the 24 handwritten resumes right. This test is small, so treat it as a rough figure.
 
-- **The 100% cross-validation score is misleading.** Its folds share phrases, so it rewards memorising. The other two columns are the honest ones.
-- **We found and removed a data leak.** Degree names first appeared in both synthetic files, giving about 100% on "unseen" text. Removing them from the test file lowered it to 85%.
-- **Augmentation helped only slightly.** Adding the 100 resumes moved logistic regression from 85.3% to 86.1% on unseen wording and changed nothing on the handwritten set, so the gain may be chance.
-- **Why logistic regression** when SVM is level or slightly ahead: it gives probabilities, so the site can show its confidence and stay silent when unsure.
+![Confusion matrix](docs/confusion_matrix.png)
 
-Per-field results are in [`training/evaluation.md`](training/evaluation.md).
+## 6. Rating
 
-### Retrain
+The rating is a **fixed marking scheme, not machine learning**. The predicted job field does not affect it. Name, gender, age and university are never used.
 
-```bash
-pip install -r training/requirements.txt
-```
+| Part | Marks | How marks are given |
+|---|---|---|
+| Contact details | 10 | Email 5, phone 3, profile link 2 |
+| Structure | 20 | Experience or projects 7, education 5, skills 5, summary 3 |
+| Skills | 25 | Number of skills 17 (full at 12), skills shown in work or projects 8 (full at half) |
+| Experience and impact | 30 | Years 12 (full at 5; a projects section gives at least 5), bullets with numbers 10 (full at 30%), bullets starting with an action verb 8 (full at 50%) |
+| Writing | 15 | Length 10 (300 to 1,100 words), few uses of "I", "me", "my" 5 |
 
-```bash
-python training/train_model.py
-```
+With a job description:
 
-To change the synthetic data, edit `training/domains.py` and run `python training/generate_corpus.py` and `python training/augment_resumes.py` first.
+- **Job match** = 65% × share of the job's skills found + 35% × similarity (a cosine similarity of 0.30 or more gets full marks)
+- **Overall** = 60% × job match + 40% × resume quality
 
-### Train on real resumes (recommended)
+**Example** (the sample resume): 11 of 13 job skills are found and similarity is above 0.30, so job match = 0.65 × 11/13 + 0.35 = **90**. Resume quality is **98**. Overall = 0.6 × 90 + 0.4 × 98 = **93**.
 
-1. Download a labelled corpus, for example the [Kaggle Resume Dataset](https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset). Check its licence.
-2. Save it as `training/data/kaggle.local.csv` (Git ignores `*.local.csv`). It needs a `Category` column and a `Resume_str`, `Resume` or `Text` column.
-3. Train:
+Bands: 80 or more Excellent, 65 Strong, 50 Fair, below 50 Needs work.
 
-```bash
-python training/train_model.py --csv training/data/kaggle.local.csv
-```
+## 7. Change it
 
-This removes duplicates, holds out 20% for testing, and replaces `site/data/model.json` and `training/evaluation.md`. A real corpus replaces the bundled files, including the 100 augmented resumes. The site picks up the new fields with no code change. Then update the results above, run the tests and redeploy.
+- **Add a skill:** add a row to `dataset/skills.csv`. Separate other names with `;`. Use `yes` in `case_sensitive` for skills that are also ordinary words.
+- **Change the marks:** edit `rate_quality` in step 9.
+- **Use another corpus:** replace the CSV files. Keep the `Category` and `Resume` columns.
 
-## 7. Project files
+Run All again after any change.
 
-```
-site/                    the website: upload this folder to Netlify
-  index.html, styles.css page and design
-  js/                    app, extract, sections, skills, nlp, classifier,
-                         scorer, summarizer, analyzer (joins the steps)
-  data/model.json        trained model, exported from Python
-  data/skills.json       skill dictionary: add skills here
-  samples/               fictional resume and job description
-  vendor/                third-party file readers
-  _headers               security headers for Netlify
-training/                model development (Python)
-  domains.py             word lists for each field
-  generate_corpus.py     writes the synthetic corpus
-  augment_resumes.py     writes the 100 augmented resumes
-  data/                  the datasets
-  text_features.py       tokeniser, identical to the one in nlp.js
-  train_model.py         compares, evaluates and exports models
-offline/                 one-file version of the site, and its build script
-tests/                   automated tests
-serve.py                 local web server
-netlify.toml             Netlify settings
-```
+## 8. Strengths and weaknesses
 
-**Add a skill:** add `"Name|alias|alias"` to a group in `skills.json`. Start a form with `=` to match capitals exactly, or `!` for a very short name that must sit in a list.
+**Strengths:** every mark and prediction can be explained; it runs on a normal PC without a GPU or paid API; the summary cannot invent facts.
 
-## 8. Tests
+**Weaknesses:**
+- Accuracy on real resumes is unknown, because the corpus is synthetic.
+- Skills missing from `skills.csv` are not found, and a company name such as "Sample Logistics" can be read as a skill.
+- English only. Scanned PDFs and old `.doc` files are not supported; save them as DOCX or a text PDF.
+- Text in the page header of an RTF file is not read.
+- The marks were chosen by us, not learned from recruiters.
 
-```bash
-npm test
-```
+Use it as a reading aid. A person should make the hiring decision.
 
-The tests check that each file format gives the same facts, that the JavaScript model matches scikit-learn's probabilities, and that scoring, dates, skills and summaries behave as described.
-
-## 9. Strengths and weaknesses
-
-**Strengths**
-- Private: no upload, server or database.
-- Explainable: each point, skill and prediction can be traced.
-- Free to host, and works without internet when run locally.
-
-**Weaknesses**
-- The model is trained on synthetic text.
-- Skills outside the dictionary are missed, and a word such as "Logistics" in a company name counts as a skill.
-- The rating measures how a resume is written and presented, not whether its claims are true.
-- English only, no OCR, and complex multi-column PDFs may be read in the wrong order.
-- Unusual section headings may not be recognised, which lowers the structure score.
-
-**Responsible use:** treat it as a reading aid. A person should make the hiring decision, since automated screening can disadvantage candidates who write differently.
-
-**Possible next steps:** train on real resumes, learn score weights from recruiter ratings, use sentence embeddings for job match, add OCR and Malay or Chinese support.
-
-## 10. Notes for the presentation
-
-| Required content | Material |
-|---|---|
-| Introduction / background | Recruiters read many resumes; the top of this README |
-| Data collection and model development | Section 6: three test levels, the leak, the model comparison |
-| Techniques | Section 4 |
-| Conclusion, strengths, weaknesses | Section 9. Self-reflection should be each member's own. |
-| Demonstration | Below |
-
-**Demo (about 3 minutes)**
-1. Select **Try a sample**; explain the rating, the breakdown and the missing skills (Kafka, Terraform).
-2. Clear the job description and analyze again: the rating changes to quality only.
-3. Upload a PDF or Word resume, using a fictional one or one you have permission to show.
-4. Upload an image to show the error message.
-
-Keep `offline/ResumeAnalyzer.html` ready in case the internet fails.
-
-**Likely questions**
-- *Why not ChatGPT?* It would need a paid key and send personal data to a third party, and its scores are harder to explain or reproduce.
-- *Is the rating machine learning?* No. The field prediction is; the rating is a fixed rubric (section 5).
-- *How do you know the browser gives the same result as Python?* `tests/parity.test.js` compares them.
-
-## 11. Troubleshooting
+## 9. Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| Blank or unresponsive page | Run `python serve.py`; don't open `site/index.html` directly. Or open `offline/ResumeAnalyzer.html`. |
-| `python` not found | Use `python3`, or `py` on Windows |
-| Port 8000 is in use | `python serve.py 8080`, then open port 8080 |
-| "No text was found in this PDF" | The PDF is a scan; export it from Word instead |
-| Netlify shows "Page not found" | You dropped the whole project; drop only `site` |
+| "Folder 'dataset' not found" | Open the whole project folder, not only the notebook |
+| `ModuleNotFoundError` | Run the `%pip install` cell, then restart the kernel and Run All |
+| VS Code asks to install `ipykernel` | Click **Install** |
+| "Almost no text was found" | The PDF is a scan; export it from Word |
+| Browser does not open | Open the address shown under the last code cell |
 
-## 12. Credits
+## 10. References
 
-- [PDF.js](https://mozilla.github.io/pdf.js/) 5.4.149 and [SheetJS CFB](https://github.com/SheetJS/js-cfb) 1.2.2, both Apache 2.0; licences are in `site/vendor`
-- [scikit-learn](https://scikit-learn.org/) and pandas, for training
 - R. Mihalcea and P. Tarau, "TextRank: Bringing Order into Text", EMNLP 2004
 - J. Wei and K. Zou, "EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks", EMNLP-IJCNLP 2019
-- J. Carbonell and J. Goldstein, "The Use of MMR, Diversity-Based Reranking", SIGIR 1998
+- Libraries: [scikit-learn](https://scikit-learn.org), [NLTK](https://www.nltk.org), [NetworkX](https://networkx.org), [Gradio](https://www.gradio.app), [pdfplumber](https://github.com/jsvine/pdfplumber), [python-docx](https://python-docx.readthedocs.io)
